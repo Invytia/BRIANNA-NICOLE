@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mis XV Años - Brianna</title>
+    <link rel="preload" as="image" href="assets/20.jpg">
     <meta name="description" content="XV Años de Brianna Nicole Pantoja · Brianna's Quinceañera · 06.02.2027">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <style>
@@ -194,34 +195,69 @@
         .delay-3 { transition-delay: 0.4s; }
         .delay-4 { transition-delay: 0.55s; }
 
-        /* --- PORTADA (texto directo sobre el fondo) --- */
+        /* --- PORTADA (20.jpg de fondo con degradado y texto al pie) --- */
         .hero {
-            width: 100%; max-width: 480px; min-height: 100vh; min-height: 100svh;
+            width: calc(100% + 32px); max-width: 480px;   /* ocupa todo el ancho del celular */
+            min-height: 100vh; min-height: 100svh;
             display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-            text-align: center; padding: 90px 10px 11vh; position: relative;
+            text-align: center; padding: 0 10px 22px; position: relative; margin-bottom: 50px;
         }
-        .hero-inner {
-            position: relative; padding: 30px 10px 20px;
-            background: radial-gradient(ellipse at center, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.6) 55%, rgba(255,255,255,0) 78%);
+        .hero-photo {
+            position: absolute; inset: 0; z-index: 0;
+            /* la foto se desvanece hacia abajo y deja ver el fondo */
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,0.55) 80%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,0.55) 80%, transparent 100%);
         }
+        .hero-photo img {
+            width: 100%; height: 100%; display: block; object-fit: cover;
+            object-position: center top;   /* ajusta aquí el encuadre */
+        }
+        /* Velo claro para que el texto se lea bien sobre la foto */
+        .hero::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 58%; z-index: 1; pointer-events: none;
+            background: linear-gradient(to bottom, rgba(255,248,249,0) 0%, rgba(255,248,249,0.72) 40%, rgba(255,248,249,0.88) 70%, rgba(255,248,249,0) 100%);
+        }
+        .hero-inner { position: relative; }
+        .hero .hero-inner { width: 100%; padding: 0 6px; }
+        .hero .tag-line { margin-bottom: 4px; text-shadow: 0 0 10px #fff, 0 0 4px #fff; }
+        .hero .divider { margin: 10px auto; }
+        .hero .body-serif { font-size: 18px; line-height: 1.4; color: var(--text-dark); max-width: 380px; }
         .hero-xv {
             position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
-            font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 210px; line-height: 1;
+            font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 170px; line-height: 1;
             color: rgba(233, 163, 182, 0.28); letter-spacing: -6px; z-index: 0; pointer-events: none; user-select: none;
         }
         .hero-name {
-            font-family: 'Great Vibes', cursive; font-size: 86px; font-weight: 400;
+            font-family: 'Great Vibes', cursive; font-size: 66px; font-weight: 400;
             color: var(--text-dark); line-height: 1.05; position: relative; z-index: 2;
+            text-shadow: 0 0 14px #fff, 0 0 6px #fff;
         }
         .hero-surname {
             font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 7px; color: var(--blossom-deep);
             margin-top: 8px; font-weight: 500; position: relative; z-index: 2;
         }
         .scroll-hint {
-            margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+            margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px;
             font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted);
         }
         .scroll-hint svg { width: 18px; height: 18px; stroke: var(--blossom-deep); fill: none; animation: bounceDown 2s infinite; }
+        /* En pantallas anchas también se difuminan los lados de la foto */
+        @media (min-width: 520px) {
+            .hero { overflow: hidden; }
+            .hero-photo {
+                -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+                -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(to bottom, #000 58%, transparent 100%), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+                mask-composite: intersect;
+            }
+            .hero::after {
+                -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+                mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+            }
+        }
+        /* Si 20.jpg no carga, el hero queda como antes, sin velo */
+        .hero.no-photo .hero-photo, .hero.no-photo::after { display: none; }
+        .hero.no-photo { justify-content: center; }
 
         /* --- BLOQUES (tarjetas que se desplazan sobre la imagen) --- */
         .section-block {
@@ -413,8 +449,9 @@
         /* Responsive */
         @media (max-width: 400px) {
             .env-title { font-size: 72px; }
-            .hero-name { font-size: 70px; }
-            .hero-xv { font-size: 170px; }
+            .hero-name { font-size: 56px; }
+            .hero-xv { font-size: 145px; }
+            .hero .body-serif { font-size: 17px; }
             .title-script { font-size: 54px; }
             .section-block { padding: 44px 18px; }
             .info-data { font-size: 26px; }
@@ -500,6 +537,11 @@
 
         <!-- PORTADA -->
         <section class="hero">
+            <!-- FOTO PRINCIPAL -->
+            <div class="hero-photo">
+                <img src="assets/20.jpg" alt="Brianna" onerror="this.closest('.hero').classList.add('no-photo')">
+            </div>
+
             <div class="hero-inner anim-element anim-fade-up delay-1">
                 <div class="tag-line" data-i18n="heroTag">Mis XV Años</div>
                 <div style="position: relative;">
@@ -600,6 +642,11 @@
             </div>
         </section>
 
+        <!-- FOTO 21 -->
+        <div class="photo-block anim-element anim-zoom delay-1">
+            <img src="assets/21.jpg" alt="Brianna" loading="lazy" onerror="this.parentElement.style.display='none'">
+        </div>
+
         <!-- UBICACIONES -->
         <section class="section-block">
             <!-- Ceremonia -->
@@ -643,6 +690,11 @@
                 Con cariño les pedimos <span style="color: var(--blossom); font-weight: 600; font-style: normal;">evitar el color rosa</span>, ya que está reservado para la quinceañera. ¡Cualquier otro color es bienvenido!
             </p>
         </section>
+
+        <!-- FOTO 22 -->
+        <div class="photo-block anim-element anim-zoom delay-1">
+            <img src="assets/22.jpg" alt="Brianna" loading="lazy" onerror="this.parentElement.style.display='none'">
+        </div>
 
         <!-- REGALOS -->
         <section class="section-block">
@@ -689,6 +741,11 @@
 
             <a href="https://open.spotify.com/playlist/1zf2m2qRUZWQR7dfOvkjPm?si=a305bc6922cf4c8b&pt=8d308964beb0013e488ef90d343e4ca9" target="_blank" rel="noopener" class="anim-element anim-fade-up delay-4 btn-solid" data-i18n="musicBtn">Agregar canciones</a>
         </section>
+
+        <!-- FOTO 23 -->
+        <div class="photo-block anim-element anim-zoom delay-1">
+            <img src="assets/23.jpg" alt="Brianna" loading="lazy" onerror="this.parentElement.style.display='none'">
+        </div>
 
         <!-- GALERÍA EN VIVO -->
         <section class="section-block">
@@ -761,6 +818,11 @@
             </div>
             <button type="button" onclick="sendWish()" class="anim-element anim-fade-up delay-4 btn-solid" data-i18n="wishBtn">Enviar mensaje</button>
         </section>
+
+        <!-- FOTO 24 -->
+        <div class="photo-block anim-element anim-zoom delay-1">
+            <img src="assets/24.jpg" alt="Brianna" loading="lazy" onerror="this.parentElement.style.display='none'">
+        </div>
 
         <!-- CIERRE -->
         <div class="closing anim-element anim-fade-up delay-1">
